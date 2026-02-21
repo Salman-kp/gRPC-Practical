@@ -1,0 +1,36 @@
+syntax ="proto3";
+
+package auth;
+
+option go_package = "shared/pb";
+
+service AuthService{
+    rpc Register(RegisterRequest) returns (RegisterResponse);
+    rpc Login(LoginRequest) returns (LoginResponse);
+    rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+}
+
+message RegisterRequest {
+    string name = 1;
+    string email = 2;
+    string password = 3;
+}
+
+message RegisterResponse {
+    string message = 1;
+}
+message LoginRequest {
+    string email = 1;
+    string password = 2;
+}
+message LoginResponse {
+    string token = 1;
+}
+message ValidateTokenRequest{
+    string token = 1;
+}
+message ValidateTokenResponse {
+    int64 userId = 1;
+    string email = 2;
+    bool valid = 3;
+}
